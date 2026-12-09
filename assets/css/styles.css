@@ -899,3 +899,8 @@ h3 {
     display: grid;
   }
 }
+
+.project-group-title { margin-top: 2rem; font-size: 1.35rem; }
+.project-group-title + .project-grid { margin-top: 1rem; }
+.project-cover { display:grid;place-items:center;aspect-ratio:16/9;background:var(--surface-muted);border-bottom:1px solid var(--border);padding:1rem;text-align:center; }
+.project-cover strong { font-size:clamp(1.3rem,3vw,2rem);letter-spacing:-.03em; }

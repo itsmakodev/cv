@@ -1,5 +1,14 @@
 const translations = {
   en: {
+    personalProjects: "Personal projects",
+    academicProjects: "Academic projects",
+    projectInDevelopment: "In development",
+    projectDataTitle: "Data management",
+    projectScooterTitle: "Scooter management",
+    projectMalavidaDesc: "2D open-world game set in Spain. Iterative development of driving, traffic, NPCs, combat, economy and police systems; game architecture and product planning.",
+    projectTrackerDesc: "GTA VI tools platform in development. Design and development of interactive maps, filters, progress tracking and route planning.",
+    projectDataDesc: "Backend and data management solution using Python, FastAPI, SQLite, Docker and Git.",
+    projectScooterDesc: "Java application with business logic and object-oriented programming.",
     skipLink: "Skip to content",
     navAbout: "About",
     navEducation: "Education",
@@ -13,7 +22,7 @@ const translations = {
       "Computer Engineering student focused on software development, web applications, algorithms and databases.",
     heroSummary:
       "I am looking for internships and first junior opportunities where I can bring fast learning, teamwork and a strong technical foundation in Java, Python, C, SQL and modern web technologies.",
-    ctaCv: "Download CV",
+    ctaCv: "View / print CV",
     ctaLinkedinTodo: "LinkedIn pending",
     availability: "Available for internships and junior roles",
     factLocation: "Location",
@@ -51,22 +60,14 @@ const translations = {
     skillTechnologies: "Technologies",
     skillGrowth: "Growth areas",
     projectsEyebrow: "Projects",
-    projectsTitle: "Practical work and public repositories",
+    projectsTitle: "Personal and academic projects",
     projectsIntro:
-      "A selection focused on showing code, learning and the ability to build complete or academic solutions.",
+      "Web, game and data management projects alongside university coursework.",
     difficulty: "Challenge",
     learning: "Learning",
     repoLink: "Repository",
     demoLink: "Demo",
     noPublicDemo: "No public demo",
-    projectMakoDesc:
-      "TypeScript web app deployed on Vercel to practice modern frontend architecture, components and professional project structure.",
-    projectMakoDifficulty: "Managing a modern stack with many dependencies while keeping the project clear.",
-    projectMakoLearning: "Project organization, reusable components and frontend deployment.",
-    projectTormentzDesc:
-      "Visual portfolio for a creative profile, used to practice interface work, frontend structure and polished web delivery.",
-    projectTormentzDifficulty: "Balancing aesthetics, navigation and performance in a visual website.",
-    projectTormentzLearning: "Responsive design, visual hierarchy and presentation quality.",
     projectPortfolioDesc: "Personal portfolio focused on presenting technical skills, projects and professional links directly.",
     projectPortfolioDifficulty: "Turning personal information into a clear and navigable presentation.",
     projectPortfolioLearning: "HTML semantics, content structure and progressive enhancement.",
@@ -85,15 +86,13 @@ const translations = {
     experienceEyebrow: "Experience",
     experienceTitle: "Academic experience and projects",
     experienceProjectTitle: "Personal and university projects",
-    experienceProjectText:
-      "Portfolio development, Java, SQL, Python, C and systems exercises. Focus on fundamentals, documentation, GitHub and web deployment.",
+    experienceProjectText: "Development of MALAVIDA, GTATracker and data management projects alongside academic work in Java, SQL, Python and C.",
     experienceTargetTitle: "Professional goal",
     experienceTargetText:
       "Join a Computer Engineering internship or junior role where I can keep learning with technical mentoring and contribute from day one.",
     certEyebrow: "Certifications",
     certTitle: "Verifiable credentials",
-    certText:
-      "No verified certifications appear in the current CV. This section is ready for courses, badges or official certifications when available.",
+    certText: "University microcredential: AI applications for personal productivity. Pablo de Olavide University (2026) · 3 ECTS · Grade: 10/10.",
     spokenLanguagesEyebrow: "Languages",
     spokenLanguagesTitle: "Communication",
     spanish: "Spanish",
@@ -108,7 +107,7 @@ const translations = {
     contactTitle: "Let us talk about internships, projects or collaboration",
     contactIntro:
       "Available for junior opportunities, university internships and projects where I can keep growing technically.",
-    viewCv: "View CV PDF",
+    viewCv: "View updated CV",
     linkedinTodo: "LinkedIn URL pending",
     footerPrefix: "Designed and developed as a static portfolio for GitHub Pages."
   },
@@ -222,7 +221,7 @@ const hydrateGithub = async () => {
     document.getElementById("gh-following").textContent = user.following ?? "0";
 
     repoList.replaceChildren(
-      ...repos.map((repo) => {
+      ...repos.filter((repo) => !["mako", "tormentzita"].includes(repo.name.toLowerCase())).map((repo) => {
         const item = document.createElement("li");
         const link = document.createElement("a");
         const meta = document.createElement("span");
