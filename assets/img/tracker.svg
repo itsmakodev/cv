@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="460" viewBox="0 0 800 460">
+  <defs>
+    <linearGradient id="sea" x1="0" x2="1" y1="0" y2=".6">
+      <stop stop-color="#08b7c1"/><stop offset="1" stop-color="#125281"/>
+    </linearGradient>
+    <pattern id="town" width="117" height="148" patternUnits="userSpaceOnUse">
+      <rect width="117" height="148" fill="#112439"/>
+      <path d="M0 0h117v148H0ZM0 42h117M0 84h117M27 0v148m32 0V0m30 0v148M0 105h60l25 23h32" fill="none" stroke="#46516b" stroke-width="3"/>
+      <path fill="#1e5c5b" d="M29 2h28v38H29zM92 87h23v39H92z"/>
+    </pattern>
+    <path id="coast" d="M-100-100H600v130l-25 16v70l-27 21v54h-22v-52h-19v100l39 20v155l-100 35v67H-100ZM690-100H760L711 200l-30 123-32 89h-29v-82l32-118V70Z"/>
+  </defs>
+  <rect width="800" height="460" fill="url(#sea)"/>
+  <g transform="rotate(-24 400 230)">
+    <use href="#coast" fill="url(#town)" stroke="#77e6de" stroke-width="5"/>
+    <g fill="none" stroke="#9ba0b0" stroke-width="7">
+      <path d="M-50 260H195q42 0 42-46V-90M234 404H510Q635 374 685 170V-150M-50 0l180 175q60 56 160 56h184l93 44 108-1M413-100V600"/>
+      <path d="M-20 440 250 313v-98l-12-34V-20" stroke="#ff9c6a" stroke-width="6"/>
+      <path d="M81 88H235L326 176v111l95 89h245" stroke="#f862a7" stroke-linejoin="round" stroke-width="10"/>
+    </g>
+    <g fill="#f862a7" stroke="white" stroke-width="6"><circle cx="81" cy="88" r="12"/><circle cx="666" cy="376" r="12"/></g>
+  </g>
+</svg>

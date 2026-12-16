@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="460" viewBox="0 0 800 460">
+  <defs>
+    <radialGradient id="sky" cx="30%" cy="80%" r="80%">
+      <stop stop-color="#214ae6"/><stop offset=".45" stop-color="#0b2074"/><stop offset="1" stop-color="#05081d"/>
+    </radialGradient>
+    <linearGradient id="light" x2="0" y2="1">
+      <stop stop-color="#b6ffff"/><stop offset=".08" stop-color="#548eff"/><stop offset=".38" stop-color="#2844ed"/><stop offset="1" stop-color="#080827" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1" fill="#709cff"/></pattern>
+    <pattern id="lines" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(22)"><path d="M1 0v7" stroke="#abd3ff" stroke-width="1"/></pattern>
+    <g id="wave">
+      <path d="M-50 214Q250 530 550 307T900 166V650H-50" fill="url(#light)"/>
+      <path d="M-50 214Q250 530 550 307T900 166V650H-50" fill="url(#lines)" opacity=".4"/>
+    </g>
+  </defs>
+  <rect width="800" height="460" fill="url(#sky)"/>
+  <rect width="800" height="460" fill="url(#grid)" opacity=".32"/>
+  <use href="#wave" transform="translate(800 420) rotate(180)" opacity=".75"/>
+  <use href="#wave" transform="translate(0 56)" opacity=".65"/>
+  <use href="#wave" transform="translate(0 60) scale(1 1.1)"/>
+  <use href="#wave" transform="translate(800 80) scale(-1 1)" opacity=".55"/>
+</svg>
