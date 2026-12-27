@@ -227,6 +227,18 @@ summary::-webkit-details-marker { display:none }
 summary:hover { color: var(--blue) }
 details[open] svg, dialog button svg { transform: rotate(45deg) }
 details p { font-size: 15px }
+.rewards-cover {
+  container-type: inline-size; display: flex; align-items: center; justify-content: space-between;
+  overflow: hidden; border-radius: 16px; margin-bottom: 16px; color: #fff;
+  background: radial-gradient(ellipse at 74% 48%, #291943, #0c0c10 61%);
+}
+.rewards-cover strong {
+  margin-left: 6%; font-size: 6.35cqw; line-height: 1.06; letter-spacing: -.05em; font-weight: 720;
+}
+.rewards-cover strong span { display: block }
+.rewards-cover strong span + span { color: #bd99ff }
+.rewards-cover img { width: 52%; flex: none; mix-blend-mode: screen }
+#itsmako-rewards .tags { margin-top: 14px }
 details a, .detail a { color: var(--blue); font-weight: 600; display: inline-block; margin-top: 12px }
 details a:hover, .detail a:hover { text-decoration: underline }
 dialog {

@@ -90,15 +90,29 @@ document.addEventListener('focusin', event => {
 
 const archive = $('#archive');
 const more = $('.more');
+more.querySelector('.count').textContent = $$('.projects > .project, #archive details').length;
 archive.hidden = true;
 function updateMore() {
   more.querySelector('span').textContent = archive.hidden
     ? tr('Ver todos', 'View all') : tr('Ver menos', 'Show less');
 }
-more.addEventListener('click', () => {
-  archive.hidden = !archive.hidden;
-  more.setAttribute('aria-expanded', String(!archive.hidden));
+function setArchiveOpen(open) {
+  archive.hidden = !open;
+  more.setAttribute('aria-expanded', String(open));
   updateMore();
+}
+function openLinkedProject() {
+  if (!location.hash) return;
+  const target = document.getElementById(location.hash.slice(1));
+  if (!target || !target.matches('#archive details')) return;
+  setArchiveOpen(true);
+  target.open = true;
+  target.scrollIntoView({ block: 'start', behavior: 'instant' });
+  syncNav(true);
+}
+window.addEventListener('hashchange', openLinkedProject);
+more.addEventListener('click', () => {
+  setArchiveOpen(archive.hidden);
   if (!archive.hidden) {
     reveal(archive);
     archive.scrollIntoView({ block: 'nearest' });
@@ -190,4 +204,5 @@ root.classList.add('ready');
 let lang = 'es';
 try { if (localStorage.getItem('mako.lang') === 'en') lang = 'en' } catch {}
 setLanguage(lang);
+openLinkedProject();
 setupMotion();
